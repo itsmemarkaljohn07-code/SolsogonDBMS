@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const c = require('../controllers/residentsController');
+const { authenticate } = require('../middleware/auth');
+router.use(authenticate);
+router.get('/', c.getResidents);
+router.get('/:id', c.getResident);
+router.post('/', c.createResident);
+router.put('/:id', c.updateResident);
+router.delete('/:id', c.deleteResident);
+module.exports = router;
